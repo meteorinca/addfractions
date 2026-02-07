@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Fractions (Unlike Denominators)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Add Fractions (Unlike Denominators)</h1>
+      <button class="menuBtn" id="menuBtn">Menu ☰</button>
+    </div>
+
+    <div class="intro">
+      <p><strong>Goal:</strong> Add fractions with different denominators.</p>
+      <p>Use either the <strong>butterfly method</strong> or find the <strong>LCD</strong> (least common denominator).</p>
+      <p class="tip">Tip: Your final answer should be simplified.</p>
+    </div>
+
+    <div class="controls">
+      <div class="control-left">
+        <label for="count">Problems</label>
+        <select id="count">
+          <option>6</option>
+          <option selected>10</option>
+          <option>12</option>
+          <option>15</option>
+        </select>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy" selected>Easy</option>
+          <option value="medium">Medium</option>
+        </select>
+      </div>
+
+      <div class="control-right">
+        <button class="btn btn-new" id="btnNew">New Set</button>
+        <button class="btn btn-check" id="btnCheck">Check Answers</button>
+      </div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <div class="feedback" id="globalFeedback"></div>
+  </div>
+
+  <!-- Side Menu -->
+  <div class="menuOverlay" id="menuOverlay"></div>
+  <aside class="menuPanel" id="menuPanel" aria-hidden="true">
+    <div class="menuHeader">
+      <h2>How to Add Unlike Denominators</h2>
+      <button class="menuClose" id="menuClose">✕</button>
+    </div>
+
+    <div class="menuSection">
+      <h3>Method 1: LCD (Least Common Denominator)</h3>
+      <ol>
+        <li>Find the LCD of both denominators.</li>
+        <li>Rewrite each fraction with the LCD.</li>
+        <li>Add the numerators, keep the denominator.</li>
+        <li>Simplify if possible.</li>
+      </ol>
+    </div>
+
+    <div class="menuSection">
+      <h3>Method 2: Butterfly Method</h3>
+      <ol>
+        <li>Multiply diagonally: (a × d) and (c × b).</li>
+        <li>Add those results for the new numerator.</li>
+        <li>Multiply the denominators for the new denominator.</li>
+        <li>Simplify if possible.</li>
+      </ol>
+    </div>
+
+    <div class="menuSection">
+      <h3>Worked Example (placeholder)</h3>
+      <img src="sample.png" alt="Sample worked example placeholder" />
+      <p class="caption">I’ll replace this image later with a handwritten example.</p>
+    </div>
+
+    <div class="menuSection">
+      <h3>Hints (placeholder)</h3>
+      <img src="hints.png" alt="Hints placeholder" />
+      <p class="caption">I’ll replace this image later with hint notes.</p>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
