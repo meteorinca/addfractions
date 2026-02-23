@@ -1,93 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Add Fractions (Unlike Denominators)</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Fractions - Add, Subtract, Multiply, Divide</title>
+    <meta name="description"
+        content="Learn to add, subtract, multiply, and divide fractions with interactive visual tools, step-by-step guidance, and helpful video tutorials.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <div class="container">
-    <div class="topbar">
-      <h1>Add Fractions (Unlike Denominators)</h1>
-      <button class="menuBtn" id="menuBtn">Menu ☰</button>
+    <div class="container">
+        <h1>🔢 Mastering Fractions</h1>
+        <div class="subtitle">Become a fraction wizard with step-by-step mastery!</div>
+
+        <!-- Intro Section -->
+        <div class="intro">
+            <p><strong>Fractions</strong> represent parts of a whole. Whether you're baking a cake or building a rocket,
+                knowing how to manipulate these numbers is a superpower!</p>
+            <p class="tip">💡 <strong>Pro Tip:</strong> Always look at the denominators first. They tell you if the
+                pieces are the same size!</p>
+        </div>
+
+        <!-- Mode Selection (Tabs) -->
+        <div class="mode-selector">
+            <button class="mode-btn active" id="mode-add" data-mode="add">
+                <span class="mode-icon">➕</span>
+                <span class="mode-text">Add</span>
+            </button>
+            <button class="mode-btn" id="mode-subtract" data-mode="subtract">
+                <span class="mode-icon">➖</span>
+                <span class="mode-text">Subtract</span>
+            </button>
+            <button class="mode-btn" id="mode-multiply" data-mode="multiply">
+                <span class="mode-icon">✖️</span>
+                <span class="mode-text">Multiply</span>
+            </button>
+            <button class="mode-btn" id="mode-divide" data-mode="divide">
+                <span class="mode-icon">➗</span>
+                <span class="mode-text">Divide</span>
+            </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-left">
+                <label>Problems:</label>
+                <select id="count">
+                    <option value="1">1</option>
+                    <option value="3">3</option>
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                </select>
+                <label>Difficulty:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy (Small Numbers)</option>
+                    <option value="medium" selected>Medium (Mix)</option>
+                    <option value="hard">Hard (Larger Numbers)</option>
+                </select>
+            </div>
+            <div class="control-right">
+                <button class="btn btn-new" id="btnNew">🔄 New Problems</button>
+            </div>
+        </div>
+
+        <!-- Quick Reference Cards (Dynamic based on mode) -->
+        <div class="reference-cards" id="reference-cards">
+            <!-- Content filled by JS -->
+        </div>
+
+        <!-- Quiz Area -->
+        <div id="quiz"></div>
+
+        <!-- Global Feedback -->
+        <div class="feedback" id="globalFeedback"></div>
+
+        <!-- Tips & Learning Section -->
+        <div class="tips-container">
+            <details id="hints-details">
+                <summary>📚 <span id="hints-title">Fraction Tips & Methods</span></summary>
+                <div class="tips-content">
+                    <div id="method-content">
+                        <!-- Content filled by JS -->
+                    </div>
+
+                    <!-- YouTube Video Section -->
+                    <div class="video-section">
+                        <h4>📺 Watch & Learn</h4>
+                        <div class="video-container">
+                            <iframe id="hint-video" width="560" height="315" src="" title="YouTube video player"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
     </div>
 
-    <div class="intro">
-      <p><strong>Goal:</strong> Add fractions with different denominators.</p>
-      <p>Use either the <strong>butterfly method</strong> or find the <strong>LCD</strong> (least common denominator).</p>
-      <p class="tip">Tip: Your final answer should be simplified.</p>
+    <!-- Floating Check All Button -->
+    <button class="floating-check-btn" id="btnCheck">✓ Check All Answers</button>
+
+    <!-- Fireworks Overlay -->
+    <div class="fireworks-overlay" id="fireworksOverlay">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="fireworks-message" id="fireworksMessage">🌟 PERFECT SCORE! 🌟</div>
+        <button class="fireworks-close-btn" id="fireworksClose">Next Topic ➔</button>
     </div>
 
-    <div class="controls">
-      <div class="control-left">
-        <label for="count">Problems</label>
-        <select id="count">
-          <option>6</option>
-          <option selected>10</option>
-          <option>12</option>
-          <option>15</option>
-        </select>
-
-        <label for="difficulty">Difficulty</label>
-        <select id="difficulty">
-          <option value="easy" selected>Easy</option>
-          <option value="medium">Medium</option>
-        </select>
-      </div>
-
-      <div class="control-right">
-        <button class="btn btn-new" id="btnNew">New Set</button>
-        <button class="btn btn-check" id="btnCheck">Check Answers</button>
-      </div>
-    </div>
-
-    <div id="quiz"></div>
-
-    <div class="feedback" id="globalFeedback"></div>
-  </div>
-
-  <!-- Side Menu -->
-  <div class="menuOverlay" id="menuOverlay"></div>
-  <aside class="menuPanel" id="menuPanel" aria-hidden="true">
-    <div class="menuHeader">
-      <h2>How to Add Unlike Denominators</h2>
-      <button class="menuClose" id="menuClose">✕</button>
-    </div>
-
-    <div class="menuSection">
-      <h3>Method 1: LCD (Least Common Denominator)</h3>
-      <ol>
-        <li>Find the LCD of both denominators.</li>
-        <li>Rewrite each fraction with the LCD.</li>
-        <li>Add the numerators, keep the denominator.</li>
-        <li>Simplify if possible.</li>
-      </ol>
-    </div>
-
-    <div class="menuSection">
-      <h3>Method 2: Butterfly Method</h3>
-      <ol>
-        <li>Multiply diagonally: (a × d) and (c × b).</li>
-        <li>Add those results for the new numerator.</li>
-        <li>Multiply the denominators for the new denominator.</li>
-        <li>Simplify if possible.</li>
-      </ol>
-    </div>
-
-    <div class="menuSection">
-      <h3>Worked Example (placeholder)</h3>
-      <img src="sample.png" alt="Sample worked example placeholder" />
-      <p class="caption">I’ll replace this image later with a handwritten example.</p>
-    </div>
-
-    <div class="menuSection">
-      <h3>Hints (placeholder)</h3>
-      <img src="hints.png" alt="Hints placeholder" />
-      <p class="caption">I’ll replace this image later with hint notes.</p>
-    </div>
-  </aside>
-
-  <script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
+
 </html>
