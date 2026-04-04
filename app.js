@@ -195,6 +195,7 @@ function checkAll() {
   const rows = document.querySelectorAll(".problem");
   const globalFeedback = document.getElementById("globalFeedback");
   let allCorrect = true;
+  let correctCount = 0;
 
   rows.forEach(row => {
     const targetN = parseInt(row.dataset.sumN, 10);
@@ -227,6 +228,7 @@ function checkAll() {
       inD.classList.add("correct");
       qfb.textContent = "✅ Correct";
       qfb.style.color = "#27ae60";
+      correctCount++;
     } else {
       inN.classList.remove("correct");
       inD.classList.remove("correct");
@@ -243,36 +245,114 @@ function checkAll() {
   });
 
   if (allCorrect) {
-    globalFeedback.textContent = "🌟 Nailed it. All sums are correct.";
-    globalFeedback.style.color = "#27ae60";
+    showFireworks();
   } else {
     globalFeedback.textContent = "Some are off. Fix the red ones and check again.";
     globalFeedback.style.color = "#e74c3c";
   }
+
+  // Track quiz result
+  if (window.MathlisAppTracker) {
+    window.MathlisAppTracker.trackQuizResult({
+      tab: 'addfractions',
+      score: correctCount,
+      total: rows.length,
+      difficulty: document.getElementById('difficulty').value,
+      durationMs: 0
+    });
+  }
 }
 
-function setupMenu() {
-  const menuBtn = document.getElementById("menuBtn");
-  const menuClose = document.getElementById("menuClose");
-  const overlay = document.getElementById("menuOverlay");
-  const panel = document.getElementById("menuPanel");
+// --- Fireworks & Progression ---
 
-  const openMenu = () => {
-    document.body.classList.add("menuOpen");
-    panel.setAttribute("aria-hidden", "false");
-  };
-  const closeMenu = () => {
-    document.body.classList.remove("menuOpen");
-    panel.setAttribute("aria-hidden", "true");
-  };
-
-  menuBtn.addEventListener("click", openMenu);
-  menuClose.addEventListener("click", closeMenu);
-  overlay.addEventListener("click", closeMenu);
+function showFireworks() {
+  const overlay = document.getElementById('fireworksOverlay');
+  if (overlay) overlay.style.display = 'flex';
+  startFireworksAnimation();
 }
+
+function startFireworksAnimation() {
+  const canvas = document.getElementById('fireworksCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+  const colors = ['#ff0000', '#ffa500', '#ffff00', '#008000', '#0000ff', '#4b0082', '#ee82ee',
+                  '#14b8a6', '#6366f1', '#ec4899', '#f59e0b'];
+
+  class Particle {
+    constructor(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.color = color;
+      this.velocity = {
+        x: (Math.random() - 0.5) * 8,
+        y: (Math.random() - 0.5) * 8
+      };
+      this.alpha = 1;
+      this.friction = 0.95;
+    }
+    draw() {
+      ctx.globalAlpha = this.alpha;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 2, 0, Math.PI * 2, false);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+    update() {
+      this.velocity.x *= this.friction;
+      this.velocity.y *= this.friction;
+      this.x += this.velocity.x;
+      this.y += this.velocity.y;
+      this.alpha -= 0.01;
+    }
+  }
+
+  const overlay = document.getElementById('fireworksOverlay');
+
+  function animate() {
+    if (overlay.style.display === 'none') return;
+    requestAnimationFrame(animate);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (Math.random() < 0.1) {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 30; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    particles.forEach((p, i) => {
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+      } else {
+        p.update();
+        p.draw();
+      }
+    });
+  }
+  animate();
+}
+
+
 
 document.getElementById("btnNew").addEventListener("click", newSet);
 document.getElementById("btnCheck").addEventListener("click", checkAll);
 
-setupMenu();
+if (document.getElementById('fireworksClose')) {
+  document.getElementById('fireworksClose').onclick = () => {
+    document.getElementById('fireworksOverlay').style.display = 'none';
+  };
+}
+
+
 newSet();
+
+if (window.MathlisAppTracker) {
+  window.MathlisAppTracker.trackTabVisit('addfractions');
+}

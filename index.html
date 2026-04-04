@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add Fractions (Unlike Denominators)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="container">
-    <div class="topbar">
-      <h1>Add Fractions (Unlike Denominators)</h1>
-      <button class="menuBtn" id="menuBtn">Menu ☰</button>
-    </div>
+    <h1>🎯 Add Fractions</h1>
+    <div class="subtitle">Unlike Denominators</div>
 
     <div class="intro">
       <p><strong>Goal:</strong> Add fractions with different denominators.</p>
@@ -37,57 +38,53 @@
       </div>
 
       <div class="control-right">
-        <button class="btn btn-new" id="btnNew">New Set</button>
-        <button class="btn btn-check" id="btnCheck">Check Answers</button>
+        <button class="btn btn-new" id="btnNew">🔄 New Set</button>
       </div>
+    </div>
+
+    <div class="reference-cards">
+        <div class="ref-card">
+            <div class="ref-title">Method 1: LCD</div>
+            <div class="ref-formula">Least Common Denominator</div>
+            <div class="ref-example">1. Find LCD<br>2. Rewrite fractions<br>3. Add numerators<br>4. Simplify</div>
+        </div>
+        <div class="ref-card">
+            <div class="ref-title">Method 2: Butterfly</div>
+            <div class="ref-formula">Cross Multiply</div>
+            <div class="ref-example">1. Multiply diagonally (a×d, c×b)<br>2. Add for new numerator<br>3. Multiply denominators<br>4. Simplify</div>
+        </div>
     </div>
 
     <div id="quiz"></div>
 
     <div class="feedback" id="globalFeedback"></div>
+
+    <div class="tips-container">
+        <details>
+            <summary>Hints and Examples</summary>
+            <div class="tips-content">
+                <img src="sample.png" alt="Sample worked example" style="max-width: 100%; border-radius: 8px;">
+                <br><br>
+                <img src="hints.png" alt="Hints" style="max-width: 100%; border-radius: 8px;">
+            </div>
+        </details>
+    </div>
   </div>
 
-  <!-- Side Menu -->
-  <div class="menuOverlay" id="menuOverlay"></div>
-  <aside class="menuPanel" id="menuPanel" aria-hidden="true">
-    <div class="menuHeader">
-      <h2>How to Add Unlike Denominators</h2>
-      <button class="menuClose" id="menuClose">✕</button>
-    </div>
+  <!-- Floating Check All Button -->
+  <button class="floating-check-btn" id="btnCheck">✓ Check All Answers</button>
 
-    <div class="menuSection">
-      <h3>Method 1: LCD (Least Common Denominator)</h3>
-      <ol>
-        <li>Find the LCD of both denominators.</li>
-        <li>Rewrite each fraction with the LCD.</li>
-        <li>Add the numerators, keep the denominator.</li>
-        <li>Simplify if possible.</li>
-      </ol>
-    </div>
+  <!-- Fireworks Overlay -->
+  <div class="fireworks-overlay" id="fireworksOverlay">
+      <canvas id="fireworksCanvas"></canvas>
+      <div class="fireworks-message" id="fireworksMessage">🌟 PERFECT SCORE! 🌟</div>
+      <button class="fireworks-close-btn" id="fireworksClose">Next Topic ➔</button>
+  </div>
 
-    <div class="menuSection">
-      <h3>Method 2: Butterfly Method</h3>
-      <ol>
-        <li>Multiply diagonally: (a × d) and (c × b).</li>
-        <li>Add those results for the new numerator.</li>
-        <li>Multiply the denominators for the new denominator.</li>
-        <li>Simplify if possible.</li>
-      </ol>
-    </div>
-
-    <div class="menuSection">
-      <h3>Worked Example (placeholder)</h3>
-      <img src="sample.png" alt="Sample worked example placeholder" />
-      <p class="caption">I’ll replace this image later with a handwritten example.</p>
-    </div>
-
-    <div class="menuSection">
-      <h3>Hints (placeholder)</h3>
-      <img src="hints.png" alt="Hints placeholder" />
-      <p class="caption">I’ll replace this image later with hint notes.</p>
-    </div>
-  </aside>
-
+  <script>window.MATHLIS_APP_ID = 'addfractions';</script>
+  <script type="module" src="../../firebase.js"></script>
+  <script defer src="../../auth-ui.js"></script>
+  <script defer src="../../app-tracker.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
