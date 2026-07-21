@@ -22,6 +22,48 @@ function reduceFraction(n, d) {
   return { n: n / g, d: d / g, g };
 }
 
+function formatFraction(n, d) {
+  return `${n}/${d}`;
+}
+
+function buildWorkText(prob) {
+  const mult1 = prob.lcd / prob.d1;
+  const mult2 = prob.lcd / prob.d2;
+  const reduced = prob.reduced;
+  const simplifyText = reduced.g > 1
+    ? `Simplify ${formatFraction(prob.sumN, prob.sumD)} by dividing top and bottom by ${reduced.g}: ${formatFraction(reduced.n, reduced.d)}.`
+    : `${formatFraction(prob.sumN, prob.sumD)} is already simplified.`;
+
+  return `
+    <div class="workout">
+      <div><strong>Why:</strong> Pieces with denominators ${prob.d1} and ${prob.d2} are different sizes, so first make a shared piece size.</div>
+      <div><strong>LCD:</strong> The least common denominator of ${prob.d1} and ${prob.d2} is ${prob.lcd}.</div>
+      <div><strong>Rewrite:</strong> ${formatFraction(prob.n1, prob.d1)} × ${mult1}/${mult1} = ${formatFraction(prob.eq1, prob.lcd)} and ${formatFraction(prob.n2, prob.d2)} × ${mult2}/${mult2} = ${formatFraction(prob.eq2, prob.lcd)}.</div>
+      <div><strong>Add:</strong> ${prob.eq1} + ${prob.eq2} = ${prob.sumN}, so the sum is ${formatFraction(prob.sumN, prob.sumD)}.</div>
+      <div><strong>Simplify:</strong> ${simplifyText}</div>
+    </div>
+  `;
+}
+
+function problemFromRow(row) {
+  return {
+    n1: parseInt(row.dataset.n1, 10),
+    d1: parseInt(row.dataset.d1, 10),
+    n2: parseInt(row.dataset.n2, 10),
+    d2: parseInt(row.dataset.d2, 10),
+    lcd: parseInt(row.dataset.lcd, 10),
+    eq1: parseInt(row.dataset.eq1, 10),
+    eq2: parseInt(row.dataset.eq2, 10),
+    sumN: parseInt(row.dataset.sumNRaw, 10),
+    sumD: parseInt(row.dataset.sumDRaw, 10),
+    reduced: {
+      n: parseInt(row.dataset.sumN, 10),
+      d: parseInt(row.dataset.sumD, 10),
+      g: parseInt(row.dataset.reduceG, 10)
+    }
+  };
+}
+
 function parseIntSafe(text) {
   const t = String(text).trim();
   if (!/^-?\d+$/.test(t)) return null;
@@ -55,6 +97,16 @@ function buildProblem(index, prob) {
   wrapper.className = "problem";
   wrapper.dataset.sumN = String(prob.reduced.n);
   wrapper.dataset.sumD = String(prob.reduced.d);
+  wrapper.dataset.n1 = String(prob.n1);
+  wrapper.dataset.d1 = String(prob.d1);
+  wrapper.dataset.n2 = String(prob.n2);
+  wrapper.dataset.d2 = String(prob.d2);
+  wrapper.dataset.lcd = String(prob.lcd);
+  wrapper.dataset.eq1 = String(prob.eq1);
+  wrapper.dataset.eq2 = String(prob.eq2);
+  wrapper.dataset.sumNRaw = String(prob.sumN);
+  wrapper.dataset.sumDRaw = String(prob.sumD);
+  wrapper.dataset.reduceG = String(prob.reduced.g);
 
   const top = document.createElement("div");
   top.className = "problem-top";
@@ -127,13 +179,13 @@ function buildProblem(index, prob) {
   const qfb = document.createElement("div");
   qfb.className = "qfeedback";
 
-  const btnHint = document.createElement("button");
-  btnHint.type = "button";
-  btnHint.className = "smallBtn";
-  btnHint.textContent = "Hint";
-  btnHint.addEventListener("click", () => {
-    qfb.innerHTML = `LCD = <strong>${prob.lcd}</strong> | ${prob.n1}/${prob.d1} → ${prob.eq1}/${prob.lcd}, ${prob.n2}/${prob.d2} → ${prob.eq2}/${prob.lcd}`;
-    qfb.style.color = "#6b7280";
+  const btnWork = document.createElement("button");
+  btnWork.type = "button";
+  btnWork.className = "smallBtn explainBtn";
+  btnWork.textContent = "Work it out";
+  btnWork.addEventListener("click", () => {
+    qfb.innerHTML = buildWorkText(prob);
+    qfb.style.color = "";
   });
 
   const btnReset = document.createElement("button");
@@ -160,7 +212,7 @@ function buildProblem(index, prob) {
   answerRow.appendChild(inN);
   answerRow.appendChild(slash);
   answerRow.appendChild(inD);
-  answerRow.appendChild(btnHint);
+  answerRow.appendChild(btnWork);
   answerRow.appendChild(btnReset);
 
   panel.appendChild(title);
@@ -235,9 +287,10 @@ function checkAll() {
       inN.classList.add("wrong");
       inD.classList.add("wrong");
 
-      if (!equivalent) qfb.textContent = "Not equal to the sum";
-      else if (!simplest) qfb.textContent = "Simplify your answer";
-      else qfb.textContent = "Check numerator/denominator";
+      const workText = buildWorkText(problemFromRow(row));
+      if (!equivalent) qfb.innerHTML = `Not equal to the sum yet.${workText}`;
+      else if (!simplest) qfb.innerHTML = `That is equivalent, but it is not simplified.${workText}`;
+      else qfb.innerHTML = `Check which number is on top and which is on bottom.${workText}`;
 
       qfb.style.color = "#e74c3c";
       allCorrect = false;
@@ -252,8 +305,8 @@ function checkAll() {
   }
 
   // Track quiz result
-  if (window.MathlisAppTracker) {
-    window.MathlisAppTracker.trackQuizResult({
+  if (window.LMSAppTracker) {
+    window.LMSAppTracker.trackQuizResult({
       tab: 'addfractions',
       score: correctCount,
       total: rows.length,
@@ -353,6 +406,6 @@ if (document.getElementById('fireworksClose')) {
 
 newSet();
 
-if (window.MathlisAppTracker) {
-  window.MathlisAppTracker.trackTabVisit('addfractions');
+if (window.LMSAppTracker) {
+  window.LMSAppTracker.trackTabVisit('addfractions');
 }

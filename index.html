@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add Fractions (Unlike Denominators)</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,9 +17,9 @@
     <div class="subtitle">Unlike Denominators</div>
 
     <div class="intro">
-      <p><strong>Goal:</strong> Add fractions with different denominators.</p>
-      <p>Use either the <strong>butterfly method</strong> or find the <strong>LCD</strong> (least common denominator).</p>
-      <p class="tip">Tip: Your final answer should be simplified.</p>
+      <p><strong>Goal:</strong> Add fractions with different denominators without guessing.</p>
+      <p>Different denominators mean the pieces are different sizes. First turn both fractions into the same size pieces with the <strong>LCD</strong>, then add the tops.</p>
+      <p class="tip">Final answers should be simplified. If the top and bottom still share a factor, the fraction is not done yet.</p>
     </div>
 
     <div class="controls">
@@ -44,14 +46,19 @@
 
     <div class="reference-cards">
         <div class="ref-card">
-            <div class="ref-title">Method 1: LCD</div>
-            <div class="ref-formula">Least Common Denominator</div>
-            <div class="ref-example">1. Find LCD<br>2. Rewrite fractions<br>3. Add numerators<br>4. Simplify</div>
+            <div class="ref-title">Why LCD works</div>
+            <div class="ref-formula">Same denominator = same size pieces</div>
+            <div class="ref-example">1/2 + 1/3 becomes 3/6 + 2/6, then 5/6.</div>
         </div>
         <div class="ref-card">
-            <div class="ref-title">Method 2: Butterfly</div>
-            <div class="ref-formula">Cross Multiply</div>
-            <div class="ref-example">1. Multiply diagonally (a×d, c×b)<br>2. Add for new numerator<br>3. Multiply denominators<br>4. Simplify</div>
+            <div class="ref-title">How to add</div>
+            <div class="ref-formula">Find LCD, scale, add, simplify</div>
+            <div class="ref-example">LCD 12: 1/4 + 2/3 = 3/12 + 8/12 = 11/12.</div>
+        </div>
+        <div class="ref-card">
+            <div class="ref-title">When to simplify</div>
+            <div class="ref-formula">Divide top and bottom by their GCF</div>
+            <div class="ref-example">6/8 has GCF 2, so 6/8 = 3/4.</div>
         </div>
     </div>
 
@@ -61,11 +68,12 @@
 
     <div class="tips-container">
         <details>
-            <summary>Hints and Examples</summary>
+            <summary>How this works</summary>
             <div class="tips-content">
-                <img src="sample.png" alt="Sample worked example" style="max-width: 100%; border-radius: 8px;">
-                <br><br>
-                <img src="hints.png" alt="Hints" style="max-width: 100%; border-radius: 8px;">
+                <div class="learn-step"><strong>Why:</strong> You cannot add thirds and fourths directly because they are different-sized pieces.</div>
+                <div class="learn-step"><strong>How:</strong> Find the smallest denominator both original denominators divide into evenly. That is the LCD.</div>
+                <div class="learn-step"><strong>Then:</strong> Multiply each fraction by a form of 1, like 3/3 or 4/4, so the denominator becomes the LCD.</div>
+                <div class="learn-step"><strong>Finish:</strong> Add the numerators, keep the denominator, then simplify with GCF.</div>
             </div>
         </details>
     </div>
@@ -81,7 +89,7 @@
       <button class="fireworks-close-btn" id="fireworksClose">Next Topic ➔</button>
   </div>
 
-  <script>window.MATHLIS_APP_ID = 'addfractions';</script>
+  <script>window.LMS_APP_ID = 'addfractions';</script>
   <script type="module" src="../../firebase.js"></script>
   <script defer src="../../auth-ui.js"></script>
   <script defer src="../../app-tracker.js"></script>
